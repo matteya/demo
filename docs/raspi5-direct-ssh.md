@@ -127,14 +127,20 @@ sudo systemctl restart ssh
 ```
 
 Add a `~/.ssh/config` entry on your computer so you never type the details
-again:
+again. Run this on your computer (adjust `HostName`/`User` to match your Pi):
 
-```
+```bash
+cat >> ~/.ssh/config << 'EOF'
+
 Host pi5
-    HostName raspberrypi.local
-    User pi
-    IdentityFile ~/.ssh/id_ed25519
+  HostName 192.168.68.101
+  User radim
+  IdentityFile ~/.ssh/id_ed25519
+EOF
+chmod 600 ~/.ssh/config
 ```
+
+The `chmod 600` matters — SSH ignores a config file that others can read.
 
 Now just `ssh pi5`.
 
